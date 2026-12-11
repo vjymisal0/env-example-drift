@@ -1,6 +1,7 @@
 {
   "name": "env-example-drift",
-  "version": "0.1.2",
+  "version": "0.1.3",
+  "funding": "https://github.com/sponsors/vjymisal0",
   "description": "Check that .env and .env.example contain the same variable names.",
   "type": "module",
   "bin": {

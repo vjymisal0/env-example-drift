@@ -56,3 +56,7 @@ npx env-example-drift --example .env.example --env .env
 ## Limitations
 
 Values are not compared, and dotenv files are parsed for variable names only. Never commit real secrets.
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0).
