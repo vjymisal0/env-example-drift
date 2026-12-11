@@ -1,5 +1,10 @@
 # env-example-drift
 
+[![npm version](https://img.shields.io/npm/v/env-example-drift.svg)](https://www.npmjs.com/package/env-example-drift)
+[![npm downloads](https://img.shields.io/npm/dm/env-example-drift.svg)](https://www.npmjs.com/package/env-example-drift)
+[![CI](https://github.com/vjymisal0/env-example-drift/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/env-example-drift/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Check that `.env` and `.env.example` contain the same variable names.
 
 It is intentionally small: values are ignored, only keys are compared. This makes it useful in CI without leaking secrets.
