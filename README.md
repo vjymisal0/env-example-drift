@@ -46,11 +46,7 @@ Missing in .env: PORT
 
 Teams often update `.env` locally and forget to update `.env.example`, or add a required example key that is missing locally. This tiny check catches that drift before onboarding or deploys break.
 
-## License
-
-MIT
-
-## API
+## CLI
 
 The `env-example-drift` CLI compares variable names in `.env` and `.env.example` and exits non-zero when they differ.
 
@@ -61,6 +57,10 @@ npx env-example-drift --example .env.example --env .env
 ## Limitations
 
 Values are not compared, and dotenv files are parsed for variable names only. Never commit real secrets.
+
+## License
+
+MIT
 
 ## Support
 
