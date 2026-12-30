@@ -1,6 +1,6 @@
 {
   "name": "env-example-drift",
-  "version": "0.1.6",
+  "version": "0.2.0",
   "funding": [
     "https://github.com/sponsors/vjymisal0",
     "https://buymeacoffee.com/vjymisal0"
@@ -41,7 +41,7 @@
   "bugs": {
     "url": "https://github.com/vjymisal0/env-example-drift/issues"
   },
-  "homepage": "https://github.com/vjymisal0/env-example-drift#readme",
+  "homepage": "https://env-example-drift.vijaymisal.tech",
   "engines": {
     "node": ">=18"
   }

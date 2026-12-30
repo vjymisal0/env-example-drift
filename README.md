@@ -7,6 +7,8 @@
 
 Check that `.env` and `.env.example` contain the same variable names.
 
+[Website](https://env-example-drift.vijaymisal.tech): try it in your browser, and read the full documentation.
+
 It is intentionally small: values are ignored, only keys are compared. This makes it useful in CI without leaking secrets.
 
 ## Usage
@@ -56,7 +58,11 @@ npx env-example-drift --example .env.example --env .env
 
 ## Limitations
 
-Values are not compared, and dotenv files are parsed for variable names only. Never commit real secrets.
+- Values are not compared, and never printed. Names are printed.
+- Names are read the way [dotenv](https://github.com/motdotla/dotenv) reads them, including `export NAME=`, `NAME: value`, and quoted values of several lines. The `=` must be on the same line as the name.
+- A value of several lines must be in quotes. Without them, a line in it that looks like `NAME=` counts as a name, and is printed.
+- Files must be UTF-8.
+- Never commit real secrets.
 
 ## License
 

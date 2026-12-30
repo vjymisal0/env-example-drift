@@ -11,20 +11,52 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--help' || arg === '-h') return { help: true };
-    if (arg === '--example') args.example = argv[++i];
-    else if (arg === '--env') args.env = argv[++i];
-    else throw new Error(`unknown argument: ${arg}`);
+    if (arg !== '--example' && arg !== '--env') throw new Error(`unknown argument: ${arg}`);
+    const file = argv[++i];
+    if (!file) throw new Error(`${arg} needs a file name`);
+    args[arg.slice(2)] = file;
   }
   return args;
 }
 
+async function readText(file) {
+  let text;
+  try {
+    text = await readFile(path.resolve(file), 'utf8');
+  } catch (error) {
+    if (error.code === 'EISDIR') throw new Error(`${file} is a folder, not a file`);
+    throw error;
+  }
+  // UTF-16, as Windows PowerShell 5.1 writes with >, has a zero byte in most characters.
+  if (text.includes('\0')) throw new Error(`${file} is not UTF-8 text. It may be UTF-16: save it as UTF-8`);
+  return text;
+}
+
+// Returns where a quoted value ends, or "start" if the value has no quotes around it.
+// As in dotenv, only a comment may follow the closing quote, and a value that ends in
+// an escaped quote, such as "C:\dir\", is closed by it when nothing else closes it.
+function endOfQuotes(text, start) {
+  const quote = text[start];
+  if (!quote || !'\'"`'.includes(quote)) return start;
+  let end = start;
+  for (let at = text.indexOf(quote, start + 1); at !== -1; at = text.indexOf(quote, at + 1)) {
+    const rest = /[^\S\n]*(.?)/y;
+    rest.lastIndex = at + 1;
+    const next = rest.exec(text)[1];
+    if (next === '' || next === '#') end = at + 1;
+    if (text[at - 1] !== '\\') break;
+  }
+  return end;
+}
+
+// Reads names the way dotenv does. Lines inside a quoted value are not names.
 function keys(text) {
   const found = new Set();
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith('#')) continue;
-    const match = /^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/.exec(line);
-    if (match) found.add(match[1]);
+  const lines = text.replace(/\r\n?/g, '\n');
+  const name = /^[^\S\n]*(?:export[^\S\n]+)?([\w.-]+)(?:[^\S\n]*=|:(?=\s))[^\S\n]*/gm;
+  for (let match = name.exec(lines); match; match = name.exec(lines)) {
+    found.add(match[1]);
+    name.lastIndex = endOfQuotes(lines, name.lastIndex);
   }
   return found;
 }
@@ -41,8 +73,8 @@ try {
   }
 
   const [exampleText, envText] = await Promise.all([
-    readFile(path.resolve(args.example), 'utf8'),
-    readFile(path.resolve(args.env), 'utf8'),
+    readText(args.example),
+    readText(args.env),
   ]);
 
   const exampleKeys = keys(exampleText);
